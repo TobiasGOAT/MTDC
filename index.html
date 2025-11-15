@@ -1,389 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="UTF-8" />
-  <title>Code Checker</title>
+  <title>Kodkontroll</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
-    :root {
-      --bg-default: radial-gradient(circle at top, #111827, #020617);
-      --bg-correct: #065f46;
-      --bg-wrong: #991b1b;
-      --card-bg: rgba(15, 23, 42, 0.9);
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.15);
-      --text-main: #f9fafb;
-      --text-muted: #9ca3af;
-      --border-subtle: rgba(148, 163, 184, 0.2);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #1e1e2f;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg-default);
-      color: var(--text-main);
-      transition: background 0.4s ease, color 0.4s ease;
+      transition: background 0.4s ease;
+      color: #fff;
     }
 
     body.correct {
-      background: var(--bg-correct);
+      background: #065f46; /* green */
     }
 
     body.wrong {
-      background: var(--bg-wrong);
-    }
-
-    .wrapper {
-      padding: 1.5rem;
-      width: 100%;
-      max-width: 480px;
+      background: #991b1b; /* red */
     }
 
     .card {
-      background: var(--card-bg);
-      border-radius: 1.5rem;
-      padding: 2rem 1.75rem;
-      box-shadow:
-        0 20px 40px rgba(15, 23, 42, 0.6),
-        0 0 0 1px rgba(148, 163, 184, 0.1);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background:
-        radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 60%),
-        radial-gradient(circle at 100% 0%, rgba(34, 197, 94, 0.14), transparent 60%);
-      opacity: 0.8;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .title {
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 2rem;
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .pill {
-      font-size: 0.75rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.4);
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      white-space: nowrap;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
     }
 
     .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 8px;
+      height: 8px;
       background: #22c55e;
+      border-radius: 50%;
       box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
     }
 
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+    #prompt {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
     }
 
-    label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 0.6rem;
-      align-items: center;
-    }
-
-    input[type="text"] {
-      flex: 1;
-      padding: 0.8rem 0.9rem;
-      border-radius: 0.9rem;
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text-main);
-      font-size: 0.95rem;
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 0.6rem;
+      border: none;
+      font-size: 1rem;
       outline: none;
-      transition:
-        border 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease,
-        transform 0.08s ease;
-    }
-
-    input[type="text"]::placeholder {
-      color: rgba(148, 163, 184, 0.7);
-    }
-
-    input[type="text"]:focus {
-      border-color: rgba(129, 140, 248, 0.9);
-      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7),
-        0 0 0 8px rgba(79, 70, 229, 0.25);
-      background: rgba(15, 23, 42, 1);
-      transform: translateY(-1px);
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
     }
 
     button {
+      width: 100%;
+      padding: 0.8rem;
       border: none;
+      border-radius: 0.6rem;
       cursor: pointer;
-      padding: 0.8rem 1.2rem;
-      border-radius: 0.9rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      background: linear-gradient(135deg, #4f46e5, #6366f1, #8b5cf6);
-      color: #e5e7eb;
-      box-shadow:
-        0 12px 25px rgba(88, 80, 236, 0.45),
-        0 0 0 1px rgba(129, 140, 248, 0.4);
-      transition:
-        transform 0.12s ease,
-        box-shadow 0.12s ease,
-        filter 0.12s ease;
-      white-space: nowrap;
+      font-size: 1rem;
+      background: #4f46e5;
+      color: #fff;
     }
 
-    button span.icon {
-      font-size: 1.1rem;
-      transform-origin: center;
-      transition: transform 0.15s ease;
-    }
-
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 18px 35px rgba(88, 80, 236, 0.6),
-        0 0 0 1px rgba(129, 140, 248, 0.6);
-      filter: brightness(1.02);
-    }
-
-    button:active {
-      transform: translateY(0);
-      box-shadow:
-        0 8px 18px rgba(88, 80, 236, 0.6),
-        0 0 0 1px rgba(129, 140, 248, 0.6);
-    }
-
-    button:hover .icon {
-      transform: translateX(1px);
-    }
-
-    .status {
-      margin-top: 1.1rem;
-      min-height: 1.4rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .status.empty {
-      opacity: 0.5;
-      font-weight: 400;
-      text-transform: none;
-      font-size: 0.82rem;
-    }
-
-    .status.correct {
-      color: #bbf7d0;
-    }
-
-    .status.wrong {
-      color: #fecaca;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      margin-right: 0.45rem;
-      background: rgba(148, 163, 184, 0.65);
-    }
-
-    .status.correct .status-dot {
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
-    }
-
-    .status.wrong .status-dot {
-      background: #f97373;
-      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.25);
-    }
-
-    .hint {
-      margin-top: 0.35rem;
-      font-size: 0.75rem;
-      color: rgba(209, 213, 219, 0.7);
-      opacity: 0.9;
-    }
-
-    .hint code {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-        Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 0.75rem;
-      padding: 0.12rem 0.3rem;
-      border-radius: 0.4rem;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-    }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 1.6rem 1.3rem;
-      }
-      .title {
-        font-size: 1.2rem;
-      }
-      .input-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      button {
-        width: 100%;
-      }
+    #status {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      height: 1.4rem;
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="title">Code Checker</div>
-          <p class="subtitle">Enter your code below to verify it.</p>
-        </div>
-        <span class="pill">
-          <span class="pill-dot"></span>
-          Live check
-        </span>
-      </div>
-
-      <form id="code-form">
-        <label for="code-input">Code</label>
-        <div class="input-row">
-          <input
-            id="code-input"
-            type="text"
-            placeholder="Type your code and press Enter…"
-            autocomplete="off"
-          />
-          <button type="submit">
-            <span class="icon">⏎</span>
-            Check
-          </button>
-        </div>
-      </form>
-
-      <p
-        id="status-text"
-        class="status empty"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <span class="status-dot"></span>
-        Waiting for a code…
-      </p>
-      <p class="hint">
-        (Customize valid codes in the
-        <code>validCodes</code> array in the script.)
-      </p>
+  <div class="card">
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Live check
     </div>
+
+    <div id="prompt">Skriv en kod till mästerpingvinen:</div>
+
+    <form id="code-form">
+      <input id="code-input" type="text" autocomplete="off" />
+      <button type="submit">Kontrollera</button>
+    </form>
+
+    <div id="status"></div>
   </div>
 
   <script>
-    // 🧩 List of valid codes (edit these)
-    // Matching is CASE-SENSITIVE. Use .toLowerCase() if you want case-insensitive.
+    // Valid codes
     const validCodes = ["8", "746", "387735"];
 
+    const body = document.body;
     const form = document.getElementById("code-form");
     const input = document.getElementById("code-input");
-    const statusText = document.getElementById("status-text");
+    const status = document.getElementById("status");
 
     function setState(type) {
-      // type: "correct" | "wrong" | "empty"
-      document.body.classList.remove("correct", "wrong");
-      statusText.classList.remove("correct", "wrong", "empty");
+      body.classList.remove("correct", "wrong");
 
       if (type === "correct") {
-        document.body.classList.add("correct");
-        statusText.classList.add("correct");
-        statusText.innerHTML =
-          '<span class="status-dot"></span>correct';
+        body.classList.add("correct");
+        status.textContent = "Rätt";
       } else if (type === "wrong") {
-        document.body.classList.add("wrong");
-        statusText.classList.add("wrong");
-        statusText.innerHTML =
-          '<span class="status-dot"></span>wrong code';
+        body.classList.add("wrong");
+        status.textContent = "Fel";
       } else {
-        statusText.classList.add("empty");
-        statusText.innerHTML =
-          '<span class="status-dot"></span>Waiting for a code…';
+        status.textContent = "";
       }
     }
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", e => {
       e.preventDefault();
-
       const value = input.value.trim();
-
       if (!value) {
         setState("empty");
         return;
       }
-
-      // Check if input matches one of the valid codes
-      const isValid = validCodes.includes(value);
-
-      if (isValid) {
+      if (validCodes.includes(value)) {
         setState("correct");
       } else {
         setState("wrong");
       }
     });
 
-    // Optional: Enter key sets focus nicely on load
-    window.addEventListener("DOMContentLoaded", () => {
-      input.focus();
-    });
+    window.addEventListener("DOMContentLoaded", () => input.focus());
   </script>
 </body>
 </html>
